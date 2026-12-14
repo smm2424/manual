@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; manifest-src 'none'">
+<title>Manualul TEG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="wrap">
+  <section id="intrare" class="intrare" hidden>
+    <h1><small>TEG · organizarea evenimentelor</small>Manualul TEG</h1>
+    <form id="formular" class="card" autocomplete="off">
+      <label for="cheie">Cheia de intrare</label>
+      <input id="cheie" type="password" autocomplete="current-password" required minlength="8">
+      <button class="btn btn-act" type="submit">Intră</button>
+      <p id="mesaj" class="muted" role="status"></p>
+    </form>
+  </section>
+  <section id="aplicatie" hidden>
+    <header>
+      <h1><small>TEG · organizarea evenimentelor</small>Manualul TEG</h1>
+      <div class="meta"><span class="chip c-ok" id="rol"></span> <span id="ver"></span> <button class="btn" id="iesire" type="button">Ieși</button></div>
+    </header>
+    <nav class="tabs" id="nav" role="tablist"></nav>
+    <div id="continut"></div>
+  </section>
+</div>
+<script src="fisa-motor.js"></script>
+<script src="fisa-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
