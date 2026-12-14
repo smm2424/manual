@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ro"><head><base target="_top"><meta charset="utf-8">
+<style>body{margin:0;background:#06120B;color:#F1F7F2;font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:480px;margin:48px auto;padding:16px}h1{font-size:24px;margin:0 0 16px}label{display:block;margin:16px 0 8px;font-weight:600}input{width:100%;box-sizing:border-box;background:#14271C;color:#F1F7F2;border:1px solid #24392C;border-radius:8px;padding:8px;font:15px Inter,system-ui,sans-serif}button{margin-top:16px;background:#9BFF4F;color:#06120B;border:0;border-radius:999px;padding:8px 16px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}p{color:#A9BBAE}#m{margin-top:16px;font-weight:600}</style></head>
+<body><main><h1>Manualul TEG - cheile de intrare</h1>
+<p>Două chei: una pentru asociați (vede tot, inclusiv Fișa de evaluare și sumele) și una pentru echipă (manualul, fără sume). Cel puțin 8 caractere fiecare. Cheile nu se păstrează în clar; schimbarea lor închide toate sesiunile.</p>
+<label for="a">Cheia asociaților</label><input id="a" type="password" autocomplete="new-password">
+<label for="e">Cheia echipei</label><input id="e" type="password" autocomplete="new-password">
+<button id="b">Salvează cheile</button><div id="m" role="status"></div></main>
+<script>
+document.getElementById('b').onclick=function(){var m=document.getElementById('m');m.textContent='Se salvează…';
+google.script.run.withSuccessHandler(function(r){m.textContent=r;document.getElementById('a').value='';document.getElementById('e').value='';})
+.withFailureHandler(function(e){m.textContent=e.message||String(e);}).seteazaCheile(document.getElementById('a').value,document.getElementById('e').value);};
+</script></body></html>
