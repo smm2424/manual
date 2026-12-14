@@ -1,8 +1,8 @@
-/* Manualul TEG - pagina manual.teg.ro (v0.1, 14.12.2026). Fără date în pagină: totul vine de la server, după cheie. */
+/* Manualul TEG - pagina manual.teg.ro (v0.2, 14.12.2026). Fără date în pagină: totul vine de la server, după cheie. */
 (function () {
   'use strict';
   var SERVER = 'https://script.google.com/macros/s/AKfycbzk0aTW39NjUfAn6BEyp2i1z7Q76PknRAHpe-QlhBA-D_dSWPRCckchYLHAofsFMSgkrQ/exec';
-  var VER = '0.1.0';
+  var VER = '0.2.0';
   var TIPURI = [
     ['festival-mare', 'Festival mare (CODRU)'], ['concert', 'Concert / solo-show'], ['festival-mic', 'Festival mic / de weekend'],
     ['sezon', "Sezon (Valentine's, 1 Mai, Revelion)"], ['corporate', 'Corporate / privat'], ['bani-publici', 'Bani publici (licitații, finanțări)'],
@@ -41,7 +41,7 @@
       var rol = o.rol;
       $('rol').textContent = rol === 'asociati' ? 'Asociați' : 'Echipă';
       var nav = $('nav'); nav.innerHTML = '';
-      var vederi = rol === 'asociati' ? [['fisa', 'Fișa de evaluare'], ['manual', 'Manualul']] : [['manual', 'Manualul']];
+      var vederi = rol === 'asociati' ? [['manual', 'Manualul'], ['calendar', 'Calendar'], ['decompletat', 'De completat'], ['fisa', 'Fișa de evaluare (pe hold)']] : [['manual', 'Manualul'], ['calendar', 'Calendar']];
       vederi.forEach(function (v, i) {
         var b = document.createElement('button'); b.className = 'tab'; b.textContent = v[1]; b.setAttribute('role', 'tab');
         b.onclick = function () { Array.prototype.forEach.call(nav.children, function (x) { x.setAttribute('aria-selected', 'false'); }); b.setAttribute('aria-selected', 'true'); deschide(v[0], o); };
@@ -54,7 +54,7 @@
   function deschide(v, o) {
     var c = $('continut'); c.innerHTML = '';
     if (v === 'fisa') {
-      c.innerHTML = '<nav class="tabs" id="f-tabs" role="tablist"></nav><div class="grid"><section id="f-intrari"></section><section id="f-rez" aria-live="polite"></section></div>';
+      c.innerHTML = '<p class="note" style="margin:0 0 16px">Pe hold până după 15.01.2027 (decizia lui Sebastian, 14.12.2026). Calculul și cazurile rămân salvate.</p><nav class="tabs" id="f-tabs" role="tablist"></nav><div class="grid"><section id="f-intrari"></section><section id="f-rez" aria-live="polite"></section></div>';
       var fise = (o.fise || []).slice().sort(function (a, b) { return String(a.ziua0 || '9').localeCompare(String(b.ziua0 || '9')); });
       window.FisaUI.porneste({ tabs: $('f-tabs'), intrari: $('f-intrari'), rezultat: $('f-rez') }, fise, {
         curs: fise[0] && fise[0].curs,
@@ -62,20 +62,7 @@
       });
       return;
     }
-    var carduri = o.manual || [];
-    var h = '<div class="card"><h2>Manualul: tipuri × faze</h2><p class="muted">Fiecare celulă arată câte carduri (pași, reguli, verificări, furnizori, lecții, documente-tip) are tipul în faza respectivă. Primul tip complet: festivalul mare (CODRU).</p><div class="tw"><table class="mx"><thead><tr><th>Tipul</th>';
-    FAZE.forEach(function (f) { h += '<th class="n" title="' + esc(f[1]) + '">' + esc(f[0]) + '</th>'; });
-    h += '</tr></thead><tbody>';
-    TIPURI.forEach(function (t) {
-      h += '<tr><td>' + esc(t[1]) + '</td>';
-      FAZE.forEach(function (f) {
-        var n = carduri.filter(function (k) { return String(k.faza) === f[0] && (k.tipuri === 'toate' || (k.tipuri || []).indexOf(t[0]) >= 0); }).length;
-        h += '<td class="n' + (n ? ' plin' : '') + '">' + (n || '·') + '</td>';
-      });
-      h += '</tr>';
-    });
-    h += '</tbody></table></div><p class="note">Fazele: ' + FAZE.map(function (f) { return f[0] + ' ' + f[1]; }).join(' · ') + '.</p></div>';
-    c.innerHTML = h;
+    window.ManualUI.porneste(c, o.manual || [], { vedere: v });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
