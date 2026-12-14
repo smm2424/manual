@@ -1,7 +1,7 @@
 /* Manualul TEG - pagina manual.teg.ro (v0.1, 14.12.2026). Fără date în pagină: totul vine de la server, după cheie. */
 (function () {
   'use strict';
-  var SERVER = 'https://script.google.com/macros/s/__SERVER_ID__/exec';
+  var SERVER = 'https://script.google.com/macros/s/AKfycbzk0aTW39NjUfAn6BEyp2i1z7Q76PknRAHpe-QlhBA-D_dSWPRCckchYLHAofsFMSgkrQ/exec';
   var VER = '0.1.0';
   var TIPURI = [
     ['festival-mare', 'Festival mare (CODRU)'], ['concert', 'Concert / solo-show'], ['festival-mic', 'Festival mic / de weekend'],
